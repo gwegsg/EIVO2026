@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Личный кабинет — EIVO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/cabinet/cabinet.css" />
+</head>
+<body>
+  <div id="loginView" class="view view-panel login-page">
+    <aside class="login-brand">
+      <div class="brand-stars" aria-hidden="true">
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+      </div>
+      <div class="brand-content">
+        <img src="/content/logo.png" alt="EIVO" class="brand-logo" />
+        <h2>Рабочее пространство команды</h2>
+        <p>Заявки с сайта, статусы и комментарии — в одном месте.</p>
+        <ul class="brand-features">
+          <li class="brand-feature">
+            <span class="feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <span class="feature-label">Заявки</span>
+          </li>
+          <li class="brand-feature">
+            <span class="feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </span>
+            <span class="feature-label">Статусы</span>
+          </li>
+          <li class="brand-feature">
+            <span class="feature-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </span>
+            <span class="feature-label">Оповещения</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+    <div class="login-side">
+      <div class="login-card">
+        <h1>Вход в кабинет</h1>
+        <p class="login-sub">Для сотрудников агентства</p>
+        <form id="loginForm">
+          <label>
+            <span>Логин</span>
+            <input type="text" id="loginInput" name="login" autocomplete="username" required placeholder="ivan" />
+          </label>
+          <label>
+            <span>Пароль</span>
+            <input type="password" id="passwordInput" name="password" autocomplete="current-password" required placeholder="••••••••" />
+          </label>
+          <p class="form-error" id="loginError" role="alert"></p>
+          <button type="submit" class="btn-primary" id="loginSubmitBtn">Войти</button>
+        </form>
+        <a href="/" class="back-link">← Вернуться на сайт</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="appView" class="view view-panel app-shell is-hidden">
+    <header class="cabinet-header">
+      <div class="header-left">
+        <img src="/content/logo.png" alt="EIVO" class="header-logo" />
+        <div class="header-titles">
+          <h1 id="pageTitle">Заявки</h1>
+          <p id="userGreeting">—</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="notifyBtn" class="btn-icon" title="Уведомления" aria-label="Уведомления">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notify-badge" id="notifyBadge" hidden>0</span>
+        </button>
+        <button type="button" id="enableNotifyBtn" class="btn-ghost btn-sm" hidden>Оповещения</button>
+        <a href="/" class="btn-ghost">Сайт</a>
+        <button type="button" id="logoutBtn" class="btn-ghost btn-logout">Выйти</button>
+      </div>
+    </header>
+
+    <div id="notifyDropdown" class="notify-dropdown" hidden>
+      <div class="notify-dropdown-head">
+        <strong>Новые заявки</strong>
+        <button type="button" id="markAllSeenBtn" class="link-btn">Прочитано</button>
+      </div>
+      <ul id="notifyList" class="notify-list"></ul>
+      <p id="notifyEmpty" class="notify-empty" hidden>Новых заявок нет</p>
+    </div>
+
+    <div class="app-body">
+      <aside class="sidebar">
+        <nav class="sidebar-nav" id="mainTabs">
+          <button type="button" class="nav-item active" data-tab="submissions">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span class="nav-label">Заявки</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="staff" id="staffTabBtn" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="nav-label">Сотрудники</span>
+          </button>
+        </nav>
+      </aside>
+
+      <div class="content-area">
+        <main class="cabinet-main" id="submissionsTab">
+          <div class="page-head">
+            <div class="filters" role="tablist">
+              <button type="button" class="filter-btn active" data-status="all">Все</button>
+              <button type="button" class="filter-btn" data-status="pending">В ожидании</button>
+              <button type="button" class="filter-btn" data-status="completed">Выполнено</button>
+            </div>
+            <button type="button" id="refreshBtn" class="btn-refresh">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Обновить
+            </button>
+          </div>
+
+          <p id="listMessage" class="list-message" hidden></p>
+
+          <div class="layout">
+            <section class="list-panel">
+              <div class="panel-head">
+                <h2>Входящие</h2>
+                <span class="panel-count" id="listCount"></span>
+              </div>
+              <div id="submissionsList" class="submissions-list"></div>
+            </section>
+
+            <section class="detail-panel" id="detailPanel">
+              <div class="detail-empty" id="detailEmpty">
+                <div class="empty-icon">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <p>Выберите заявку</p>
+                <span>Данные клиента и заметки появятся здесь</span>
+              </div>
+              <article class="detail-card" id="detailCard" hidden>
+                <div class="detail-top">
+                  <div class="detail-avatar" id="detailAvatar">?</div>
+                  <div class="detail-title-wrap">
+                    <div class="detail-head">
+                      <h2 id="detailName"></h2>
+                      <span class="status-badge" id="detailStatusBadge"></span>
+                    </div>
+                    <p class="detail-meta" id="detailCreatedAt"></p>
+                    <p class="detail-meta detail-meta-muted" id="detailUpdatedMeta" hidden></p>
+                  </div>
+                </div>
+
+                <div class="detail-section">
+                  <h3 class="section-label">Контакты клиента</h3>
+                  <dl class="detail-fields detail-fields-grid" id="detailFields"></dl>
+                </div>
+
+                <div class="detail-section detail-actions">
+                  <h3 class="section-label">Обработка</h3>
+                  <div class="detail-block">
+                    <label for="statusSelect">Статус заявки</label>
+                    <select id="statusSelect">
+                      <option value="pending">В ожидании</option>
+                      <option value="completed">Выполнено</option>
+                    </select>
+                  </div>
+                  <div class="detail-block">
+                    <label for="staffComment">Комментарий сотрудника</label>
+                    <textarea id="staffComment" rows="4" placeholder="Что обсудили с клиентом, следующий шаг, ответственный…"></textarea>
+                  </div>
+                  <p class="form-error" id="saveError" hidden></p>
+                  <p class="form-success" id="saveSuccess" hidden></p>
+                  <button type="button" id="saveBtn" class="btn-primary">Сохранить изменения</button>
+                </div>
+              </article>
+            </section>
+          </div>
+        </main>
+
+        <main class="cabinet-main staff-panel" id="staffTab" hidden>
+          <div class="page-head staff-page-head">
+            <div>
+              <h2>Сотрудники</h2>
+              <p class="page-desc">Отдельные логины для команды EIVO</p>
+            </div>
+          </div>
+
+          <div class="staff-grid">
+            <form id="addStaffForm" class="staff-form card">
+              <h3>Новый сотрудник</h3>
+              <div class="staff-form-grid">
+                <label>
+                  <span>Логин</span>
+                  <input type="text" id="newStaffLogin" required minlength="2" autocomplete="off" />
+                </label>
+                <label>
+                  <span>Имя в кабинете</span>
+                  <input type="text" id="newStaffName" required minlength="2" />
+                </label>
+                <label>
+                  <span>Пароль</span>
+                  <input type="password" id="newStaffPassword" required minlength="8" autocomplete="new-password" />
+                </label>
+                <label>
+                  <span>Роль</span>
+                  <select id="newStaffRole">
+                    <option value="staff">Сотрудник</option>
+                    <option value="admin">Администратор</option>
+                  </select>
+                </label>
+              </div>
+              <p class="form-error" id="staffFormError" role="alert"></p>
+              <p class="form-success" id="staffFormSuccess" hidden></p>
+              <button type="submit" class="btn-primary">Добавить сотрудника</button>
+            </form>
+
+            <div class="staff-list-wrap card">
+              <h3>Команда</h3>
+              <ul id="staffList" class="staff-list"></ul>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script src="/cabinet/cabinet.js" defer></script>
+</body>
+</html>
